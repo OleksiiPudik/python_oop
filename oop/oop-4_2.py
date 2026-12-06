@@ -40,46 +40,46 @@
 
 # tasc 4
 
-class Thing:
-    def __init__(self, name, price, weight):
-        self.name = name
-        self.price = price
-        self.weight = weight
+# class Thing:
+#     def __init__(self, name, price, weight):
+#         self.name = name
+#         self.price = price
+#         self.weight = weight
 
-    def __hash__(self):
-        return hash((self.name, self.price, self.weight))
+#     def __hash__(self):
+#         return hash((self.name, self.price, self.weight))
 
-    def __eq__(self, value):
-        if not isinstance(value, Thing):
-            return False
+#     def __eq__(self, value):
+#         if not isinstance(value, Thing):
+#             return False
         
-        return (self.name, self.price, self.weight) == (value.name, value.price, value.weight)
+#         return (self.name, self.price, self.weight) == (value.name, value.price, value.weight)
 
 
-class DictShop(dict):
-    def __init__(self, iterable=None):
-        if iterable is None:
-            iterable = {}
+# class DictShop(dict):
+#     def __init__(self, iterable=None):
+#         if iterable is None:
+#             iterable = {}
             
-        if not isinstance(iterable, dict):
-            raise TypeError("аргумент должен быть словарем")
+#         if not isinstance(iterable, dict):
+#             raise TypeError("аргумент должен быть словарем")
 
-        for k, v in iterable.items():
-            self[k] = v
+#         for k, v in iterable.items():
+#             self[k] = v
 
-    def __setitem__(self, key, value):
-        if not isinstance(key, Thing):
-            raise TypeError("ключами могут быть только объекты класса Thing")
+#     def __setitem__(self, key, value):
+#         if not isinstance(key, Thing):
+#             raise TypeError("ключами могут быть только объекты класса Thing")
         
-        return super().__setitem__(key, value)
+#         return super().__setitem__(key, value)
         
 
-def a(b={}):
-    b[len(b)] = 1
-    return b
+# def a(b={}):
+#     b[len(b)] = 1
+#     return b
 
-print(a())
-print(a())
+# print(a())
+# print(a())
 
 # th_1 = Thing("Laptop", 111, 222.22)
 # th_2 = Thing("Book", 33, 44)
@@ -149,3 +149,77 @@ print(a())
 # Вывод для DictShop: проверка в __setitem__ не защищает словарь который передается при создании экземпляра. 
 # при создании экземпляра отрабатывает __init__ который обходит __setitem__. поэтому проверку нужно писать две проверки
 # одну в __init__ а другую в __setitem__.
+
+# --------------------------------------------
+
+# tasc 4
+
+class Protists:
+    def __init__(self, name, weight, old):
+        super().__init__()
+        self.name = name
+        self.weight = weight
+        self.old = old
+
+
+class Plants(Protists):
+    pass
+
+
+class Mosses(Plants):
+    pass
+
+
+class Flowering(Plants):
+    pass
+
+
+class Animals(Protists):
+    pass
+
+
+class Worms(Animals):
+    pass
+
+
+class Mammals(Animals):
+    pass
+
+
+class Human(Mammals):
+    pass
+
+
+class Monkeys(Mammals):
+    pass
+
+
+class Monkey(Monkeys):
+    pass
+
+
+class Person(Human):
+    pass
+
+
+class Flower(Flowering):
+    pass
+
+
+class Worm(Worms):
+    def __init__(self, name, weight, old):
+        super().__init__(name, weight, old)
+
+
+# lst_objs = [Monkey("мартышка", 30.4, 7), Monkey("шимпанзе", 24.6, 8), Person("Балакирев", 88, 34), Person("Верховный жрец", 67.5, 45), Flower("Тюльпан", 0.2, 1), Flower("Роза", 0.1, 2), Worm("червь", 0.01, 1), Worm("червь 2", 0.02, 1)]
+
+# lst_animals = [i for i in lst_objs if isinstance(i, Animals)]
+# lst_plants = [i for i in lst_objs if isinstance(i, Plants)]
+# lst_mammals = [i for i in lst_objs if isinstance(i, Mammals)]
+
+# print(lst_animals)
+# print(lst_plants)
+# print(lst_mammals)
+
+w1 = Worm("worm1", 0.0001, 0.5)
+print(w1.__dict__)
