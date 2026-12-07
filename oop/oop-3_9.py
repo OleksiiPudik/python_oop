@@ -20,7 +20,7 @@
 #     print(i)
 
 # --------------------------------------
-# tasc 5
+# task 5
 # class Person:
 #     def __init__(self, fio, job, old, salary, year_job):
 #         self.fio = fio

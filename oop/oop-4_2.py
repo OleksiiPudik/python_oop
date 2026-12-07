@@ -152,63 +152,63 @@
 
 # --------------------------------------------
 
-# tasc 4
+# tasc 5
 
-class Protists:
-    def __init__(self, name, weight, old):
-        super().__init__()
-        self.name = name
-        self.weight = weight
-        self.old = old
-
-
-class Plants(Protists):
-    pass
+# class Protists:
+#     def __init__(self, name, weight, old):
+#         super().__init__()
+#         self.name = name
+#         self.weight = weight
+#         self.old = old
 
 
-class Mosses(Plants):
-    pass
+# class Plants(Protists):
+#     pass
 
 
-class Flowering(Plants):
-    pass
+# class Mosses(Plants):
+#     pass
 
 
-class Animals(Protists):
-    pass
+# class Flowering(Plants):
+#     pass
 
 
-class Worms(Animals):
-    pass
+# class Animals(Protists):
+#     pass
 
 
-class Mammals(Animals):
-    pass
+# class Worms(Animals):
+#     pass
 
 
-class Human(Mammals):
-    pass
+# class Mammals(Animals):
+#     pass
 
 
-class Monkeys(Mammals):
-    pass
+# class Human(Mammals):
+#     pass
 
 
-class Monkey(Monkeys):
-    pass
+# class Monkeys(Mammals):
+#     pass
 
 
-class Person(Human):
-    pass
+# class Monkey(Monkeys):
+#     pass
 
 
-class Flower(Flowering):
-    pass
+# class Person(Human):
+#     pass
 
 
-class Worm(Worms):
-    def __init__(self, name, weight, old):
-        super().__init__(name, weight, old)
+# class Flower(Flowering):
+#     pass
+
+
+# class Worm(Worms):
+#     def __init__(self, name, weight, old):
+#         super().__init__(name, weight, old)
 
 
 # lst_objs = [Monkey("мартышка", 30.4, 7), Monkey("шимпанзе", 24.6, 8), Person("Балакирев", 88, 34), Person("Верховный жрец", 67.5, 45), Flower("Тюльпан", 0.2, 1), Flower("Роза", 0.1, 2), Worm("червь", 0.01, 1), Worm("червь 2", 0.02, 1)]
@@ -221,5 +221,26 @@ class Worm(Worms):
 # print(lst_plants)
 # print(lst_mammals)
 
-w1 = Worm("worm1", 0.0001, 0.5)
-print(w1.__dict__)
+# w1 = Worm("worm1", 0.0001, 0.5)
+# print(w1.__dict__)
+
+
+# -----------------------------
+
+# task 6
+
+# print(tuple({"a": 1, "b": 2}))
+# print(tuple("qwerty"))
+
+class Tuple(tuple):
+    def __add__(self, value):
+        return super().__add__(tuple(value))
+
+t = Tuple([1, 2, 3])
+print(t)
+t = t + "Python"
+print(type(t))
+# t = (t + "Python") + "OOP"
+
+# Остаётся один вопрос, и это ядро подвига: как сделать, чтобы __add__ возвращал объект класса Tuple, а не tuple? 
+# Подумай над тем, как вообще создаётся объект Tuple. Ты это делаешь в строке 239.
