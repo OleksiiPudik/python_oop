@@ -234,13 +234,14 @@
 
 class Tuple(tuple):
     def __add__(self, value):
-        return super().__add__(tuple(value))
+        return Tuple(super().__add__(tuple(value)))
 
-t = Tuple([1, 2, 3])
-print(t)
-t = t + "Python"
-print(type(t))
+# t = Tuple([1, 2, 3])
+# print(t)
+# t = t + "Python"
+# print(type(t))
 # t = (t + "Python") + "OOP"
-
-# Остаётся один вопрос, и это ядро подвига: как сделать, чтобы __add__ возвращал объект класса Tuple, а не tuple? 
-# Подумай над тем, как вообще создаётся объект Tuple. Ты это делаешь в строке 239.
+# print(t)
+# print(type(Tuple([1, 2, 3])))
+# t = Tuple([1, 2]) + {"a": 1, "b": 2} + {5, 6}
+# print(t)
