@@ -245,3 +245,38 @@ class Tuple(tuple):
 # print(type(Tuple([1, 2, 3])))
 # t = Tuple([1, 2]) + {"a": 1, "b": 2} + {5, 6}
 # print(t)
+
+
+
+# -----------------------------------------
+
+# task 7
+
+class VideoItem:
+    def __init__(self, title, descr, path):
+        self.title = title
+        self.descr = descr
+        self.path = path
+        self.rating = VideoRating()
+
+
+class VideoRating:
+    def __init__(self):
+        self.__rating = 0
+
+    @property
+    def rating(self):
+        return self.__rating
+
+    @rating.setter
+    def rating(self, rating):
+        if isinstance(rating, bool) or not isinstance(rating, int) or not rating in range(0, 6):
+            raise ValueError("неверное присваиваемое значение")
+
+        self.__rating = rating
+
+
+v = VideoItem("some title", "some descr", "some path")
+print(v.rating.rating)
+v.rating.rating = -1
+print(v.rating.rating)
