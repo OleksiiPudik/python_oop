@@ -211,6 +211,9 @@
 #         super().__init__(name, weight, old)
 
 
+# print(issubclass(Monkey, Animals))
+
+
 # lst_objs = [Monkey("мартышка", 30.4, 7), Monkey("шимпанзе", 24.6, 8), Person("Балакирев", 88, 34), Person("Верховный жрец", 67.5, 45), Flower("Тюльпан", 0.2, 1), Flower("Роза", 0.1, 2), Worm("червь", 0.01, 1), Worm("червь 2", 0.02, 1)]
 
 # lst_animals = [i for i in lst_objs if isinstance(i, Animals)]
@@ -232,9 +235,9 @@
 # print(tuple({"a": 1, "b": 2}))
 # print(tuple("qwerty"))
 
-class Tuple(tuple):
-    def __add__(self, value):
-        return Tuple(super().__add__(tuple(value)))
+# class Tuple(tuple):
+#     def __add__(self, value):
+#         return Tuple(super().__add__(tuple(value)))
 
 # t = Tuple([1, 2, 3])
 # print(t)
@@ -252,31 +255,47 @@ class Tuple(tuple):
 
 # task 7
 
-class VideoItem:
-    def __init__(self, title, descr, path):
-        self.title = title
-        self.descr = descr
-        self.path = path
-        self.rating = VideoRating()
+# class VideoItem:
+#     def __init__(self, title, descr, path):
+#         self.title = title
+#         self.descr = descr
+#         self.path = path
+#         self.rating = VideoRating()
 
 
-class VideoRating:
-    def __init__(self):
-        self.__rating = 0
+# class VideoRating:
+#     def __init__(self):
+#         self.__rating = 0
 
-    @property
-    def rating(self):
-        return self.__rating
+#     @property
+#     def rating(self):
+#         return self.__rating
 
-    @rating.setter
-    def rating(self, rating):
-        if isinstance(rating, bool) or not isinstance(rating, int) or not rating in range(0, 6):
-            raise ValueError("неверное присваиваемое значение")
+#     @rating.setter
+#     def rating(self, rating):
+#         if isinstance(rating, bool) or not isinstance(rating, int) or not rating in range(0, 6):
+#             raise ValueError("неверное присваиваемое значение")
 
-        self.__rating = rating
+#         self.__rating = rating
 
 
-v = VideoItem("some title", "some descr", "some path")
-print(v.rating.rating)
-v.rating.rating = -1
-print(v.rating.rating)
+# v = VideoItem("some title", "some descr", "some path")
+# print(v.rating.rating)
+# v.rating.rating = -1
+# print(v.rating.rating)
+
+
+# -------------------------------
+
+# task 9
+
+# class IteratorAttrs:
+#     def __iter__(self):
+#         pass
+
+# вопросы:
+# 1. что выдается на каждой итерации (ответ есть в условии)
+# 2. можно решить 2мя путями:__iter__ + __next__ или только через __iter__ как функцию генератор.
+# урок 3.9
+# просмотреть мои задания, клод советует:
+# oop-3_9.py — Counter, Stack, Person с __iter__/__next__, и TableValues с отдельным TableIterator. В 3.9 ты сам разделил итерируемый объект и итератор и проверял это через iter(table) is iter(table);
