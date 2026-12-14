@@ -294,8 +294,38 @@
 #         pass
 
 # вопросы:
-# 1. что выдается на каждой итерации (ответ есть в условии)
+# 1. что выдается на каждой итерации (ответ есть в условии) -должно возвращаться кортеж (имя атрибута, значение)
 # 2. можно решить 2мя путями:__iter__ + __next__ или только через __iter__ как функцию генератор.
 # урок 3.9
 # просмотреть мои задания, клод советует:
 # oop-3_9.py — Counter, Stack, Person с __iter__/__next__, и TableValues с отдельным TableIterator. В 3.9 ты сам разделил итерируемый объект и итератор и проверял это через iter(table) is iter(table);
+
+
+class IteratorAttrs:
+    def __iter__(self):
+        self.count = 0
+        return self
+
+    def __next__(self):
+        if self.count > len(self.__dict__):
+            raise StopIteration
+
+        self.count += 1
+        return self.__dict__.items()
+
+
+class SmartPhone(IteratorAttrs):
+    def __init__(self, model, size, memory):
+        self.model = model
+        self.size = size
+        self.memory = memory
+
+
+phone = SmartPhone("A10", (10, 30), "20GB")
+
+for attr, value in phone:
+    print(attr, value)
+
+# вопросы на следующий раз:
+# 1. count лежит в __dict__ рядом с model, size, memory. счетчик стал атрибутом и попал в собственный перебор, из-за этого меняется длина __dict__. где хранить позицию перебора так чтобы она не попадала в словарь атрибутов?
+# 2. на каждой итерации выдается весь __dict__.items целиком, а не одну пару. из-за этого и возникает ошибка что слишком много значенией для распаковки. как на каждой итерации отдавать одну пару а не все сразу?
