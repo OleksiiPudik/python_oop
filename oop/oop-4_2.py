@@ -303,15 +303,15 @@
 
 class IteratorAttrs:
     def __iter__(self):
-        self.count = 0
-        return self
+        # self.count = 0
+        return iter(self.__dict__.items())
 
-    def __next__(self):
-        if self.count > len(self.__dict__):
-            raise StopIteration
+    # def __next__(self):
+    #     if self.count > len(self.__dict__):
+    #         raise StopIteration
 
-        self.count += 1
-        return self.__dict__.items()
+    #     self.count += 1
+    #     return self.__dict__.items()
 
 
 class SmartPhone(IteratorAttrs):
@@ -323,9 +323,3 @@ class SmartPhone(IteratorAttrs):
 
 phone = SmartPhone("A10", (10, 30), "20GB")
 
-for attr, value in phone:
-    print(attr, value)
-
-# вопросы на следующий раз:
-# 1. count лежит в __dict__ рядом с model, size, memory. счетчик стал атрибутом и попал в собственный перебор, из-за этого меняется длина __dict__. где хранить позицию перебора так чтобы она не попадала в словарь атрибутов?
-# 2. на каждой итерации выдается весь __dict__.items целиком, а не одну пару. из-за этого и возникает ошибка что слишком много значенией для распаковки. как на каждой итерации отдавать одну пару а не все сразу?
