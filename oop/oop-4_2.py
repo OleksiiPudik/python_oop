@@ -301,25 +301,44 @@
 # oop-3_9.py — Counter, Stack, Person с __iter__/__next__, и TableValues с отдельным TableIterator. В 3.9 ты сам разделил итерируемый объект и итератор и проверял это через iter(table) is iter(table);
 
 
-class IteratorAttrs:
-    def __iter__(self):
-        # self.count = 0
-        return iter(self.__dict__.items())
+# class IteratorAttrs:
+#     def __iter__(self):
+#         # self.count = 0
+#         return iter(self.__dict__.items())
 
-    # def __next__(self):
-    #     if self.count > len(self.__dict__):
-    #         raise StopIteration
+#     # def __next__(self):
+#     #     if self.count > len(self.__dict__):
+#     #         raise StopIteration
 
-    #     self.count += 1
-    #     return self.__dict__.items()
-
-
-class SmartPhone(IteratorAttrs):
-    def __init__(self, model, size, memory):
-        self.model = model
-        self.size = size
-        self.memory = memory
+#     #     self.count += 1
+#     #     return self.__dict__.items()
 
 
-phone = SmartPhone("A10", (10, 30), "20GB")
+# class SmartPhone(IteratorAttrs):
+#     def __init__(self, model, size, memory):
+#         self.model = model
+#         self.size = size
+#         self.memory = memory
 
+
+# phone = SmartPhone("A10", (10, 30), "20GB")
+
+
+def example():
+    print("first")
+    yield
+    print("second")
+    yield
+    print("third")
+    yield
+
+
+res = example()
+print(next(res))
+# print(next(res))
+# print(next(res))
+# print(next(res))
+
+# 1. прогнать yield со значениями
+# 2. при таком же генераторе в for куда девается StopIteration
+# 3. три варианта __iter__ из подвига 9: кто хранит позицию перебора.
